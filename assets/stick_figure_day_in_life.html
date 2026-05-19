@@ -1,0 +1,217 @@
+<h2 class="sr-only">小人的一天 — 手绘简笔画逐帧动画</h2>
+<div id="W" style="position:relative;max-width:640px;margin:0 auto;border-radius:10px;overflow:hidden;outline:0.5px solid #cec9a8">
+  <svg viewBox="0 0 640 340" width="100%" style="position:absolute;top:0;left:0;pointer-events:none;display:block">
+    <rect width="640" height="340" fill="#f8f5e0"/>
+    <g stroke="#ddd8b2" stroke-width="0.5">
+      <line x1="0" y1="28" x2="640" y2="28"/><line x1="0" y1="56" x2="640" y2="56"/>
+      <line x1="0" y1="84" x2="640" y2="84"/><line x1="0" y1="112" x2="640" y2="112"/>
+      <line x1="0" y1="140" x2="640" y2="140"/><line x1="0" y1="168" x2="640" y2="168"/>
+      <line x1="0" y1="196" x2="640" y2="196"/><line x1="0" y1="224" x2="640" y2="224"/>
+      <line x1="0" y1="252" x2="640" y2="252"/><line x1="0" y1="280" x2="640" y2="280"/>
+      <line x1="0" y1="308" x2="640" y2="308"/>
+    </g>
+    <line x1="72" y1="0" x2="72" y2="340" stroke="#f2bebe" stroke-width="0.8"/>
+    <text x="320" y="18" text-anchor="middle" font-size="11" font-family="monospace" fill="#c4b084" letter-spacing="4">小  人  的  一  天</text>
+  </svg>
+  <svg id="cvs" viewBox="0 0 640 340" width="100%" style="position:relative;display:block;min-height:160px"></svg>
+  <div id="tb" style="position:absolute;top:8px;right:12px;font-family:monospace;font-size:12px;color:#a88d50;opacity:0;transition:opacity 0.4s;background:#f3eed4;padding:1px 8px;border-radius:3px;border:0.5px solid #d4ceaa"></div>
+  <div id="sl" style="position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:10px;letter-spacing:0.2em;color:#c4a870;opacity:0;transition:opacity 0.4s"></div>
+  <div style="position:absolute;bottom:0;left:0;right:0;height:3px;background:#e5dfbe">
+    <div id="pb" style="height:100%;width:0;background:#a07840"></div>
+  </div>
+</div>
+
+<script>
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const cvs=$('cvs'),tb=$('tb'),sl=$('sl'),pb=$('pb');
+
+const SCN=[
+  {time:'7:00 AM',lbl:'WAKE  UP',sk:[
+    {d:'M60,222 L60,190 Q60,180 70,180 L318,180 Q328,180 328,190 L328,222',de:0,du:580},
+    {d:'M60,222 L390,222',de:270,du:380},{d:'M60,268 L390,268',de:350,du:380},
+    {d:'M390,222 L390,268',de:430,du:200},{d:'M60,222 L60,268',de:450,du:200},
+    {d:'M84,190 Q84,180 95,180 L302,180 Q313,180 313,190 L313,222 L84,222 Z',de:600,du:480},
+    {cx:492,cy:178,r:42,de:880,du:680},
+    {d:'M464,146 C451,133 455,117 467,120 L476,123',de:1180,du:280},
+    {d:'M520,146 C533,133 529,117 517,120 L508,123',de:1230,du:280},
+    {cx:492,cy:178,r:4,fi:1,de:1380},
+    {d:'M492,178 L492,150',de:1400,du:190},{d:'M492,178 L515,167',de:1450,du:190},
+    {d:'M445,155 L431,147',de:1520,du:120},{d:'M440,175 L424,173',de:1540,du:120},
+    {d:'M539,155 L553,147',de:1560,du:120},{d:'M544,175 L560,173',de:1580,du:120},
+    {d:'M469,131 L464,116',de:1600,du:120},{d:'M515,131 L520,116',de:1620,du:120},
+    {cx:192,cy:152,r:22,de:1800,du:480},
+    {d:'M192,174 L192,242',de:2000,du:280},
+    {d:'M192,207 L144,167',de:2100,du:270},{d:'M192,207 L241,167',de:2190,du:270},
+    {d:'M192,242 L164,308',de:2290,du:280},{d:'M192,242 L221,308',de:2370,du:280},
+    {d:'M240,116 L240,136',de:2540,du:190},{cx:240,cy:145,r:4,fi:1,de:2700}
+  ]},
+  {time:'8:00 AM',lbl:'BREAKFAST',sk:[
+    {d:'M102,258 L538,258',de:0,du:490},
+    {d:'M150,258 L138,322',de:270,du:260},{d:'M490,258 L502,322',de:350,du:260},
+    {cx:318,cy:218,r:44,de:550,du:560},{cx:318,cy:218,r:33,de:720,du:440},
+    {d:'M293,216 Q304,204 314,216 Q324,228 334,216 Q344,204 346,216',de:960,du:360},
+    {d:'M255,210 L255,258',de:1160,du:270},
+    {d:'M244,210 L244,226 Q255,232 266,226 L266,210',de:1310,du:330},
+    {d:'M291,208 Q285,188 291,170 Q296,154 291,138',de:1500,du:360},
+    {d:'M318,208 Q312,188 318,170 Q323,154 318,138',de:1545,du:360},
+    {d:'M345,208 Q341,188 345,170 Q349,154 345,138',de:1590,du:360},
+    {d:'M420,214 L420,256 Q420,264 428,264 L462,264 Q470,264 470,256 L470,214 Z',de:1760,du:390},
+    {d:'M470,230 Q483,230 483,241 Q483,252 470,252',de:1940,du:290},
+    {d:'M434,211 Q430,196 434,180',de:2020,du:230},{d:'M451,211 Q447,196 451,180',de:2060,du:230},
+    {cx:172,cy:175,r:22,de:2220,du:440},
+    {d:'M172,197 L172,244',de:2410,du:270},
+    {d:'M172,218 L229,242',de:2500,du:270},{d:'M172,218 L124,232',de:2580,du:270},
+    {d:'M172,244 L140,252 L125,308',de:2680,du:330},{d:'M172,244 L200,252 L204,308',de:2755,du:330},
+    {d:'M162,182 Q172,193 182,182',de:2920,du:230}
+  ]},
+  {time:'9:00 AM',lbl:'COMMUTE',sk:[
+    {d:'M0,308 L640,308',de:0,du:370},
+    {d:'M46,308 L46,110 L162,110 L162,308',de:180,du:560},
+    {d:'M70,135 L70,163 L96,163 L96,135 Z',de:450,du:210},{d:'M113,135 L113,163 L139,163 L139,135 Z',de:490,du:210},
+    {d:'M70,181 L70,209 L96,209 L96,181 Z',de:530,du:210},{d:'M113,181 L113,209 L139,209 L139,181 Z',de:570,du:210},
+    {d:'M70,227 L70,255 L96,255 L96,227 Z',de:610,du:210},
+    {d:'M177,308 L177,165 L292,165 L292,308',de:720,du:460},
+    {d:'M197,185 L197,211 L222,211 L222,185 Z',de:900,du:185},{d:'M248,185 L248,211 L273,211 L273,185 Z',de:930,du:185},
+    {d:'M197,225 L197,251 L222,251 L222,225 Z',de:960,du:185},{d:'M248,225 L248,251 L273,251 L273,225 Z',de:990,du:185},
+    {d:'M308,308 L308,196 L402,196 L402,308',de:1060,du:410},
+    {d:'M325,213 L325,237 L350,237 L350,213 Z',de:1190,du:185},{d:'M363,213 L363,237 L388,237 L388,213 Z',de:1220,du:185},
+    {cx:568,cy:80,r:36,de:1380,du:560},
+    {d:'M568,34 L568,20',de:1530,du:110},{d:'M597,49 L607,39',de:1548,du:110},
+    {d:'M608,78 L622,74',de:1566,du:110},{d:'M608,90 L622,94',de:1584,du:110},
+    {d:'M597,115 L607,125',de:1602,du:110},{d:'M568,126 L568,140',de:1620,du:110},
+    {d:'M539,115 L529,125',de:1638,du:110},{d:'M528,90 L514,94',de:1656,du:110},
+    {d:'M528,78 L514,74',de:1674,du:110},{d:'M539,49 L529,39',de:1692,du:110},
+    {cx:478,cy:186,r:22,de:1870,du:430},
+    {d:'M478,208 L478,264',de:2050,du:260},
+    {d:'M478,231 L432,253',de:2130,du:260},{d:'M478,231 L518,215',de:2220,du:260},
+    {d:'M478,264 L449,308',de:2310,du:260},{d:'M478,264 L508,308',de:2390,du:260},
+    {d:'M420,253 L404,251',de:2530,du:130},{d:'M418,265 L400,263',de:2555,du:130},{d:'M420,277 L404,275',de:2580,du:130}
+  ]},
+  {time:'12:00 PM',lbl:'WORKING',sk:[
+    {d:'M80,265 L560,265',de:0,du:460},{d:'M80,272 L560,272',de:140,du:460},
+    {d:'M128,272 L118,326',de:360,du:230},{d:'M512,272 L522,326',de:410,du:230},
+    {d:'M218,148 Q218,140 226,140 L424,140 Q432,140 432,148 L432,255 Q432,263 424,263 L226,263 Q218,263 218,255 Z',de:610,du:660},
+    {d:'M234,156 L416,156 L416,248 L234,248 Z',de:1000,du:370,th:1},
+    {d:'M250,172 L330,172',de:1190,du:170,th:1},{d:'M250,186 L375,186',de:1215,du:170,th:1},
+    {d:'M250,200 L355,200',de:1240,du:170,th:1},{d:'M250,214 L390,214',de:1265,du:170,th:1},
+    {d:'M250,228 L335,228',de:1290,du:170,th:1},{d:'M341,228 L341,240',de:1380,du:85,th:1},
+    {d:'M320,263 L320,272',de:1460,du:125},{d:'M290,272 L350,272',de:1510,du:220},
+    {d:'M218,280 L428,280 L423,294 L223,294 Z',de:1610,du:320},
+    {d:'M235,280 L235,294',de:1720,du:85,th:1},{d:'M267,280 L267,294',de:1738,du:85,th:1},
+    {d:'M299,280 L299,294',de:1756,du:85,th:1},{d:'M331,280 L331,294',de:1774,du:85,th:1},
+    {d:'M363,280 L363,294',de:1792,du:85,th:1},{d:'M395,280 L395,294',de:1810,du:85,th:1},
+    {d:'M462,272 Q462,258 472,255 Q483,252 492,258 Q502,265 502,280 Q502,291 492,293 Q472,296 463,285 Q462,282 462,272',de:1860,du:330},
+    {d:'M481,255 L481,280',de:2020,du:185,th:1},
+    {cx:148,cy:172,r:22,de:2190,du:430},
+    {d:'M148,194 L156,258',de:2385,du:280},
+    {d:'M152,225 L217,258',de:2465,du:280},{d:'M152,215 L104,208',de:2545,du:280},
+    {d:'M156,258 L120,265 L105,320',de:2645,du:330},{d:'M156,258 L178,265 L172,320',de:2715,du:330},
+    {cx:182,cy:148,r:5,de:2880,du:185},{cx:200,cy:136,r:8,de:2950,du:195},{cx:222,cy:120,r:13,de:3020,du:235},
+    {cx:215,cy:120,r:3,fi:1,de:3195},{cx:222,cy:120,r:3,fi:1,de:3235},{cx:229,cy:120,r:3,fi:1,de:3275}
+  ]},
+  {time:'7:00 PM',lbl:'DINNER',sk:[
+    {d:'M112,258 L528,258',de:0,du:480},
+    {d:'M162,258 L149,320',de:285,du:235},{d:'M478,258 L491,320',de:365,du:235},
+    {d:'M112,265 L528,265',de:440,du:380},
+    {cx:322,cy:218,r:44,de:670,du:560},{cx:322,cy:218,r:33,de:850,du:460},
+    {d:'M297,217 Q307,205 317,217 Q327,229 337,217 Q347,205 349,217',de:1110,du:370},
+    {d:'M257,212 L257,258',de:1270,du:270},
+    {d:'M247,212 L247,228 Q257,234 267,228 L267,212',de:1400,du:330},
+    {d:'M387,212 L387,258',de:1520,du:270},{d:'M387,212 Q400,220 387,236',de:1640,du:230},
+    {d:'M430,172 Q420,200 442,228 L468,228 Q480,200 470,172 Z',de:1750,du:420},
+    {d:'M437,228 L473,228',de:1950,du:185},{d:'M455,228 L455,258',de:2000,du:185},{d:'M437,258 L473,258',de:2050,du:185},
+    {cx:172,cy:175,r:22,de:2210,du:470},
+    {d:'M172,197 L172,244',de:2410,du:270},
+    {d:'M172,218 L239,246',de:2490,du:270},{d:'M172,218 L122,232',de:2570,du:270},
+    {d:'M172,244 L138,251 L125,308',de:2670,du:330},{d:'M172,244 L200,251 L204,308',de:2745,du:330},
+    {d:'M162,182 Q172,193 182,182',de:2910,du:225},
+    {cx:165,cy:170,r:3,fi:1,de:3020},{cx:179,cy:170,r:3,fi:1,de:3060}
+  ]},
+  {time:'11:00 PM',lbl:'SLEEP',sk:[
+    {cx:558,cy:88,r:50,de:0,du:800},
+    {d:'M458,38 L462,48 L472,48 L464,55 L467,65 L458,59 L449,65 L452,55 L444,48 L454,48 Z',de:480,du:370},
+    {d:'M390,22 L392,29 L400,29 L394,34 L396,41 L390,38 L384,41 L386,34 L380,29 L388,29 Z',de:680,du:320},
+    {d:'M500,20 L502,27 L510,27 L504,32 L506,39 L500,36 L494,39 L496,32 L490,27 L498,27 Z',de:880,du:320},
+    {d:'M58,215 L58,178 Q58,168 68,168 L565,168 Q575,168 575,178 L575,215',de:1100,du:560},
+    {d:'M58,215 L58,285',de:1460,du:230},{d:'M575,215 L575,285',de:1510,du:230},
+    {d:'M58,285 L575,285',de:1560,du:380},{d:'M58,215 L575,215',de:1710,du:380},
+    {d:'M82,178 Q82,168 92,168 L302,168 Q312,168 312,178 L312,215 L82,215 Z',de:1870,du:470},
+    {d:'M312,215 Q425,204 575,215',de:2065,du:330},
+    {cx:162,cy:195,r:22,de:2265,du:430},
+    {d:'M184,195 L366,195',de:2465,du:370},
+    {d:'M388,215 Q413,203 438,215',de:2660,du:235},{d:'M449,215 Q474,203 500,215',de:2720,du:235},
+    {d:'M152,192 Q158,197 164,192',de:2870,du:185,th:1},{d:'M165,192 Q171,197 177,192',de:2900,du:185,th:1},
+    {d:'M200,168 L225,168 L200,143 L225,143',de:3050,du:270},
+    {d:'M234,155 L264,155 L234,124 L264,124',de:3250,du:320},
+    {d:'M274,140 L315,140 L274,103 L315,103',de:3450,du:380}
+  ]}
+];
+
+function mkEl(tag,a){const e=document.createElementNS(NS,tag);for(const[k,v]of Object.entries(a))e.setAttribute(k,v);return e;}
+
+function buildGroup(scene){
+  const g=mkEl('g',{opacity:'0'});
+  g.style.transition='opacity 0.5s';
+  cvs.appendChild(g);
+  scene.sk.forEach(s=>{
+    const sw=s.th?'1.5':'2.3';
+    let e;
+    if(s.d){
+      e=mkEl('path',{d:s.d,fill:'none',stroke:'#2b2820','stroke-width':sw,'stroke-linecap':'round','stroke-linejoin':'round'});
+    }else if(s.cx!==undefined&&!s.fi){
+      e=mkEl('circle',{cx:s.cx,cy:s.cy,r:s.r,fill:'none',stroke:'#2b2820','stroke-width':sw,'stroke-linecap':'round'});
+    }else if(s.cx!==undefined&&s.fi){
+      e=mkEl('circle',{cx:s.cx,cy:s.cy,r:s.r,fill:'#2b2820',stroke:'none'});
+      e.style.opacity='0';
+      g.appendChild(e);
+      return;
+    }
+    if(!e)return;
+    g.appendChild(e);
+    try{const L=e.getTotalLength?e.getTotalLength():2*Math.PI*(s.r||60);e.setAttribute('stroke-dasharray',L);e.setAttribute('stroke-dashoffset',L);}catch(_){}
+  });
+  return g;
+}
+
+function activate(scene,g,t0){
+  setTimeout(()=>{g.style.opacity='1';},t0+60);
+  setTimeout(()=>{tb.textContent=scene.time;tb.style.opacity='1';sl.textContent=scene.lbl;sl.style.opacity='1';},t0+100);
+  const els=[...g.children];let ei=0;
+  scene.sk.forEach(s=>{
+    const e=els[ei++];if(!e)return;
+    const delay=t0+(s.de||0),dur=s.du||320;
+    if(s.fi){setTimeout(()=>{e.style.transition='opacity 0.18s';e.style.opacity='1';},delay);}
+    else{setTimeout(()=>{e.style.transition='stroke-dashoffset '+dur+'ms ease';e.setAttribute('stroke-dashoffset','0');},delay);}
+  });
+}
+
+function dur(s){return Math.max(...s.sk.map(k=>k.de||0))+1700;}
+
+let TT=[];
+function stop(){TT.forEach(clearTimeout);TT=[];}
+
+let t0=0,total=0;
+function start(){
+  stop();cvs.innerHTML='';
+  pb.style.transition='none';pb.style.width='0';
+  tb.style.opacity='0';sl.style.opacity='0';
+  const GS=SCN.map(s=>buildGroup(s));
+  let off=80;
+  SCN.forEach((s,i)=>{
+    const d=dur(s);
+    TT.push(setTimeout(()=>activate(s,GS[i],0),off));
+    TT.push(setTimeout(()=>{
+      GS[i].style.transition='opacity 0.6s';GS[i].style.opacity='0';
+      tb.style.opacity='0';sl.style.opacity='0';
+      setTimeout(()=>{try{GS[i].remove();}catch(_){}},600);
+    },off+d-400));
+    off+=d;
+  });
+  t0=Date.now();total=off+500;
+  (function animPb(){const p=Math.min(100,(Date.now()-t0)/total*100);pb.style.width=Math.round(p)+'%';if(p<100)requestAnimationFrame(animPb);})();
+  TT.push(setTimeout(start,total+400));
+}
+
+start();
+</script>
